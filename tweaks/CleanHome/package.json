@@ -1,11 +1,10 @@
 {
   "id": "com.lober.cleanhome",
   "name": "Чистый экран",
-  "version": "1.0",
+  "version": "1.1",
   "author": "Lober",
   "section": "Duo Home",
   "description": "Убирает подписи под иконками, точки страниц и стекло/тень плавающего дока.",
-  "only": "duo",
   "prefs": [
     { "key": "hideLabels", "title": "Скрыть подписи иконок", "kind": "switch", "default": true },
     { "key": "hideDots", "title": "Скрыть точки страниц", "kind": "switch", "default": true },

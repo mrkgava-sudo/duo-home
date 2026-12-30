@@ -1,11 +1,10 @@
 {
   "id": "com.lober.greeting",
   "name": "Приветствие",
-  "version": "1.0",
+  "version": "1.1",
   "author": "Lober",
   "section": "Duo Home",
   "description": "Крупная надпись-приветствие с именем на домашнем экране; текст меняется по времени суток.",
-  "only": "duo",
   "prefs": [
     { "key": "name", "title": "Имя", "kind": "text", "default": "Lober" },
     { "key": "lang", "title": "Язык", "kind": "choice", "default": "English", "options": ["English", "Русский"] },
