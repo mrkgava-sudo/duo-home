@@ -1,0 +1,20 @@
+{
+  "id": "com.lober.panel",
+  "name": "Панель",
+  "version": "1.0",
+  "author": "Lober",
+  "section": "Duo Home",
+  "description": "Компактная сводка на домашнем экране: время, дата, заряд батареи.",
+  "only": "duo",
+  "prefs": [
+    { "key": "show", "title": "Показывать панель", "kind": "switch", "default": false },
+    { "key": "showTime", "title": "Время", "kind": "switch", "default": true },
+    { "key": "showDate", "title": "Дата", "kind": "switch", "default": true },
+    { "key": "showBattery", "title": "Заряд батареи", "kind": "switch", "default": true },
+    { "key": "lang", "title": "Язык даты", "kind": "choice", "default": "Русский", "options": ["Русский", "English"] },
+    { "key": "size", "title": "Размер шрифта", "kind": "slider", "default": 15, "min": 8, "max": 36, "step": 1 },
+    { "key": "alpha", "title": "Прозрачность, %", "kind": "slider", "default": 90, "min": 20, "max": 100, "step": 5 },
+    { "key": "left", "title": "Отступ слева, % ширины", "kind": "slider", "default": 9, "min": 0, "max": 50, "step": 1 },
+    { "key": "top", "title": "Отступ сверху, % высоты", "kind": "slider", "default": 30, "min": 0, "max": 90, "step": 1 }
+  ]
+}
