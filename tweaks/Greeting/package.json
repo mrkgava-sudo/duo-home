@@ -1,7 +1,7 @@
 {
   "id": "com.lober.greeting",
   "name": "Приветствие",
-  "version": "1.1",
+  "version": "1.2",
   "author": "Lober",
   "section": "Duo Home",
   "description": "Крупная надпись-приветствие с именем на домашнем экране; текст меняется по времени суток.",
@@ -9,6 +9,7 @@
     { "key": "name", "title": "Имя", "kind": "text", "default": "Lober" },
     { "key": "lang", "title": "Язык", "kind": "choice", "default": "English", "options": ["English", "Русский"] },
     { "key": "icon", "title": "Иконка (луна / солнце)", "kind": "switch", "default": true },
+    { "key": "toast", "title": "Уведомление при запуске (@nentroe)", "kind": "switch", "default": true },
     { "key": "size", "title": "Размер шрифта", "kind": "slider", "default": 30, "min": 14, "max": 48, "step": 1 },
     { "key": "alpha", "title": "Прозрачность, %", "kind": "slider", "default": 100, "min": 20, "max": 100, "step": 5 },
     { "key": "left", "title": "Отступ слева, % ширины", "kind": "slider", "default": 9, "min": 0, "max": 50, "step": 1 },

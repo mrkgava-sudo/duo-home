@@ -1,12 +1,12 @@
 {
   "id": "com.lober.panel",
   "name": "Панель",
-  "version": "1.1",
+  "version": "1.2",
   "author": "Lober",
   "section": "Duo Home",
   "description": "Компактная сводка на домашнем экране: время, дата, заряд батареи.",
   "prefs": [
-    { "key": "show", "title": "Показывать панель", "kind": "switch", "default": false },
+    { "key": "show", "title": "Показывать панель", "kind": "switch", "default": true },
     { "key": "showTime", "title": "Время", "kind": "switch", "default": true },
     { "key": "showDate", "title": "Дата", "kind": "switch", "default": true },
     { "key": "showBattery", "title": "Заряд батареи", "kind": "switch", "default": true },

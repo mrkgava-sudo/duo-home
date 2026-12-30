@@ -1,14 +1,15 @@
 {
   "id": "com.lober.cleanhome",
   "name": "Чистый экран",
-  "version": "1.1",
+  "version": "1.2",
   "author": "Lober",
   "section": "Duo Home",
-  "description": "Убирает подписи под иконками, точки страниц и стекло/тень плавающего дока.",
+  "description": "Убирает подписи под иконками, точки страниц, стекло, тень и скругление плавающего дока.",
   "prefs": [
     { "key": "hideLabels", "title": "Скрыть подписи иконок", "kind": "switch", "default": true },
     { "key": "hideDots", "title": "Скрыть точки страниц", "kind": "switch", "default": true },
-    { "key": "hideGlass", "title": "Убрать стекло дока", "kind": "switch", "default": true },
-    { "key": "hideShadow", "title": "Убрать тень дока", "kind": "switch", "default": true }
+    { "key": "hideGlass", "title": "Убрать стекло дока (Liquid Glass)", "kind": "switch", "default": true },
+    { "key": "hideShadow", "title": "Убрать тень дока", "kind": "switch", "default": true },
+    { "key": "squareDock", "title": "Убрать скругление дока", "kind": "switch", "default": true }
   ]
 }
