@@ -419,6 +419,27 @@
         }
       ],
       "script": "// RoundIcons — круглая форма иконок SpringBoard для Duo Home.\nlet enabled=true, scale=100, cached=[], scannedAt=0;\nconst TAG=0x44524831;\nfunction refresh(){\n  const now=Date.now();\n  if(cached.length && now-scannedAt<4000){\n    let ok=true;\n    for(let i=0;i<cached.length;i++){try{if(!cached[i].window()){ok=false;break;}}catch(e){ok=false;break;}}\n    if(ok)return cached;\n  }\n  cached=views('SBIconImageView');\n  scannedAt=now;\n  return cached;\n}\nfunction apply(){\n  enabled=pref('enabled')!==false;\n  scale=Math.max(70,Math.min(100,Number(pref('roundness'))||100))/100;\n  const list=refresh();\n  for(let i=0;i<list.length;i++){\n    try{\n      const v=list[i], b=v.bounds();\n      if(!b||b.length!==4)continue;\n      const side=Math.min(Number(b[2]),Number(b[3]));\n      if(side<20||side>300)continue;\n      const layer=v.layer();\n      if(!layer)continue;\n      const radius=enabled?(side*0.5*scale):(side*0.2236);\n      if(Math.abs(Number(layer.cornerRadius())-radius)>0.5)layer.setCornerRadius_(radius);\n      if(layer.masksToBounds()!==true)layer.setMasksToBounds_(true);\n      v.setClipsToBounds_(true);\n    }catch(e){log('RoundIcons:',e);}\n  }\n}\nhook('SBIconImageView','layoutSubviews',function(self,orig){\n  const result=orig();\n  try{\n    if(!enabled)return result;\n    const b=self.bounds(),side=Math.min(Number(b[2]),Number(b[3]));\n    if(side>=20&&side<=300){\n      const l=self.layer(),r=side*0.5*scale;\n      if(l){l.setCornerRadius_(r);l.setMasksToBounds_(true);}\n      self.setClipsToBounds_(true);\n    }\n  }catch(e){log('RoundIcons layout:',e);}\n  return result;\n});\nonSwitch(function(state){enabled=state;cached=[];apply();});\nonPrefs(function(){cached=[];apply();});\nevery(2,function(){apply();});\napply();\n"
+    },
+    {
+      "id": "com.duohome.animeicons",
+      "name": "AnimeIcons — Аниме-иконки",
+      "version": "1.0.0",
+      "author": "Duo Home",
+      "section": "Duo Home",
+      "description": "Заменяет изображения иконок приложений на одну общую аниме-девушку. Подписи приложений и запуск приложений сохраняются.",
+      "prefs": [
+        {
+          "key": "enabled",
+          "title": "Аниме-иконки",
+          "kind": "switch",
+          "default": true
+        },
+        {
+          "kind": "note",
+          "title": "После установки обнови домашний экран или перезапусти SpringBoard. Виджеты и системные значки не заменяются."
+        }
+      ],
+      "script": "// AnimeIcons — replaces SpringBoard app artwork with one shared anime avatar.\nconst ICON_B64='__ICON_B64__';\nlet enabled=true, shared=null, busy=false, lastScan=0, items=[];\nfunction image(){\n if(shared)return shared;\n try{\n  const data=cls('NSData').dataWithBase64EncodedString_options_(ICON_B64,0);\n  if(!data)return null;\n  shared=cls('UIImage').imageWithData_(data);\n }catch(e){log('AnimeIcons image:',e);}\n return shared;\n}\nfunction replace(v){\n if(!enabled||!v||busy)return;\n const im=image();if(!im)return;\n try{\n  busy=true;\n  v.setImage_(im);\n  const l=v.layer();if(l){l.setCornerRadius_(Number(v.bounds()[2])*0.22);l.setMasksToBounds_(true);}\n }catch(e){log('AnimeIcons replace:',e);}\n finally{busy=false;}\n}\nhook('SBIconImageView','setImage:',function(self,orig,im){\n if(enabled&&!busy){const a=image();if(a)return orig(a);}\n return orig(im);\n});\nhook('SBIconImageView','layoutSubviews',function(self,orig){\n const r=orig();\n if(enabled)replace(self);\n return r;\n});\nfunction scan(){\n if(!enabled)return;\n try{\n  if(Date.now()-lastScan>2500){items=views('SBIconImageView');lastScan=Date.now();}\n  for(let i=0;i<items.length;i++)replace(items[i]);\n }catch(e){log('AnimeIcons scan:',e);}\n}\nonSwitch(function(s){enabled=s;items=[];lastScan=0;if(s)scan();});\nonPrefs(function(){items=[];lastScan=0;scan();});\nevery(3,scan);\nscan();\n"
     }
   ]
 }

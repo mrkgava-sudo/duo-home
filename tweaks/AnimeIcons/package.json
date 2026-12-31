@@ -1,0 +1,20 @@
+{
+  "id": "com.duohome.animeicons",
+  "name": "AnimeIcons — Аниме-иконки",
+  "version": "1.0.0",
+  "author": "Duo Home",
+  "section": "Duo Home",
+  "description": "Заменяет изображения иконок приложений на одну общую аниме-девушку. Подписи приложений и запуск приложений сохраняются.",
+  "prefs": [
+    {
+      "key": "enabled",
+      "title": "Аниме-иконки",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "kind": "note",
+      "title": "После установки обнови домашний экран или перезапусти SpringBoard. Виджеты и системные значки не заменяются."
+    }
+  ]
+}
