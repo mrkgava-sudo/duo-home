@@ -1,14 +1,14 @@
 {
-  "id": "com.lober.anitime",
-  "name": "AniTime",
-  "version": "1.0",
-  "author": "Lober",
-  "section": "Duo Home",
-  "description": "Копия твика AniTime: вместо цифр часов на экране блокировки — анимированные аниме-персонажи.",
+  "id": "com.duohome.anitime",
+  "name": "AniTime Duo",
+  "version": "0.3.0",
+  "author": "Duo Home Community",
+  "section": "Lock Screen",
+  "description": "Настоящие анимированные аниме-персонажи вместо цифр часов на экране блокировки. Оригинальные покадровые GIF-кадры, статичный режим, секунды, скорость, размер, интервал и формат 12/24 часа.",
   "prefs": [
     {
       "key": "style",
-      "title": "Стиль",
+      "title": "Режим персонажей",
       "kind": "choice",
       "default": "Аниме (анимация)",
       "options": [
@@ -26,6 +26,15 @@
         "Компактный",
         "Маленький"
       ]
+    },
+    {
+      "key": "speed",
+      "title": "Скорость анимации, %",
+      "kind": "slider",
+      "default": 100,
+      "min": 50,
+      "max": 200,
+      "step": 5
     },
     {
       "key": "spacing",
