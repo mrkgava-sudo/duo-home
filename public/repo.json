@@ -423,7 +423,7 @@
     {
       "id": "com.duohome.animeicons",
       "name": "AnimeIcons — Аниме-иконки",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Duo Home",
       "section": "Duo Home",
       "description": "Заменяет изображения иконок приложений на одну общую аниме-девушку. Подписи приложений и запуск приложений сохраняются.",
@@ -439,7 +439,7 @@
           "title": "После установки обнови домашний экран или перезапусти SpringBoard. Виджеты и системные значки не заменяются."
         }
       ],
-      "script": "// AnimeIcons — replaces SpringBoard app artwork with one shared anime avatar.\nconst ICON_B64='__ICON_B64__';\nlet enabled=true, shared=null, busy=false, lastScan=0, items=[];\nfunction image(){\n if(shared)return shared;\n try{\n  const data=cls('NSData').dataWithBase64EncodedString_options_(ICON_B64,0);\n  if(!data)return null;\n  shared=cls('UIImage').imageWithData_(data);\n }catch(e){log('AnimeIcons image:',e);}\n return shared;\n}\nfunction replace(v){\n if(!enabled||!v||busy)return;\n const im=image();if(!im)return;\n try{\n  busy=true;\n  v.setImage_(im);\n  const l=v.layer();if(l){l.setCornerRadius_(Number(v.bounds()[2])*0.22);l.setMasksToBounds_(true);}\n }catch(e){log('AnimeIcons replace:',e);}\n finally{busy=false;}\n}\nhook('SBIconImageView','setImage:',function(self,orig,im){\n if(enabled&&!busy){const a=image();if(a)return orig(a);}\n return orig(im);\n});\nhook('SBIconImageView','layoutSubviews',function(self,orig){\n const r=orig();\n if(enabled)replace(self);\n return r;\n});\nfunction scan(){\n if(!enabled)return;\n try{\n  if(Date.now()-lastScan>2500){items=views('SBIconImageView');lastScan=Date.now();}\n  for(let i=0;i<items.length;i++)replace(items[i]);\n }catch(e){log('AnimeIcons scan:',e);}\n}\nonSwitch(function(s){enabled=s;items=[];lastScan=0;if(s)scan();});\nonPrefs(function(){items=[];lastScan=0;scan();});\nevery(3,scan);\nscan();\n"
+      "script": "// AnimeIcons 1.0.1 — one sharp shared anime portrait for every app icon.\nconst ICON_URL='https://cdn.prod.website-files.com/673a8f92830b9cdde54a2bc7/689af3abb391444ed2a1e607_j3xqqpi0ara0xqluo9gv.webp';\nlet enabled=true, shared=null, busy=false, lastScan=0, items=[];\nfunction image(){\n if(shared)return shared;\n try{\n  const url=cls('NSURL').URLWithString_(ICON_URL);\n  const data=cls('NSData').dataWithContentsOfURL_(url);\n  if(data)shared=cls('UIImage').imageWithData_(data);\n }catch(e){log('AnimeIcons image load:',e);}\n return shared;\n}\nfunction replace(v){\n if(!enabled||!v||busy)return;\n const im=image();if(!im)return;\n try{\n  busy=true;\n  v.setImage_(im);\n  const l=v.layer();\n  if(l){l.setCornerRadius_(Number(v.bounds()[2])*0.22);l.setMasksToBounds_(true);}\n  v.setClipsToBounds_(true);\n }catch(e){log('AnimeIcons replace:',e);}\n finally{busy=false;}\n}\nhook('SBIconImageView','setImage:',function(self,orig,im){\n if(enabled&&!busy){const a=image();if(a)return orig(a);}\n return orig(im);\n});\nhook('SBIconImageView','layoutSubviews',function(self,orig){\n const r=orig();\n if(enabled)replace(self);\n return r;\n});\nfunction scan(){\n if(!enabled)return;\n try{\n  if(Date.now()-lastScan>2500){items=views('SBIconImageView');lastScan=Date.now();}\n  for(let i=0;i<items.length;i++)replace(items[i]);\n }catch(e){log('AnimeIcons scan:',e);}\n}\nonSwitch(function(s){enabled=s;items=[];lastScan=0;if(s)scan();});\nonPrefs(function(){items=[];lastScan=0;scan();});\nevery(3,scan);\nscan();\n"
     }
   ]
 }
