@@ -1,10 +1,10 @@
 {
   "id": "com.duohome.animeicons",
   "name": "AnimeIcons — Аниме-иконки",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "author": "Duo Home",
   "section": "Duo Home",
-  "description": "Полноразмерная аниме-иллюстрация на каждой иконке; исправлено наложение на контейнер иконки.",
+  "description": "Убраны периодические глобальные сканирования SpringBoard для предотвращения зависаний.",
   "prefs": [
     {
       "key": "enabled",
