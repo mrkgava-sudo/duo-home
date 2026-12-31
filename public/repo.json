@@ -266,46 +266,37 @@
     },
     {
       "id": "com.lober.batpercent",
-      "name": "Проценты в статус-баре",
-      "version": "1.0",
-      "author": "Lober",
+      "name": "Duo Battery — Индикатор батареи",
+      "version": "1.1.0",
+      "author": "Duo Home",
       "section": "Duo Home",
-      "description": "Заменяет иконку батареи в статус-баре на проценты, как в DuoBar.",
+      "description": "Заменяет стандартное отображение батареи и процентов компактным цветным Duo-индикатором в статус-баре.",
       "iconData": "iVBORw0KGgoAAAANSUhEUgAAADwAAAA8CAYAAAA6/NlyAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAPKADAAQAAAABAAAAPAAAAACL3+lcAAAEOUlEQVRoBe1YWWgTURQ9jUlbg0lqE6xaqrhVxQW1WjdcEZVWrVsFtQWpxQ8X/BFEUBD/BYUqbl8uBBf8qSjVCtofVyoWi1rFrTRp1dLGhEbTJnHu1BnHTuSZvnQc0rkhmTdv3nv3nHtu7sy8lMHOoVH0IzP1I64iVYNwsituKGwonGQRMFI6yQRV0TEUVoUkyToMhZNMUBUdQ2FVSJKsw1A4yQRV0el3CptVIYjRkZI6ALbiiRiYPxzmbBtMttQYoxLfFfGH0NXkR/CxB/6rLxENhbmdpLC2eIhsVsUKWEY6uJ3xLND50YeW3VXcpJkpTcr+b7IUKMJAWHiNmdKUxpJFfD8QqGxAR00jKOJ9aUTQujAHg1bnwuRIE10Rlm+XXnC5ZRKm/6xkRNZ3gc+htBbrSAH1XegOqr1kijhciYU1/2/XmSmtLFCkrNam9KnE0lscTIWVCycqja0LR8BeMplZG8jft4uJzai4CCvJ97Y9f95clB7di3S7FdVtdbjvq1ctVT50GZwWGyqtT/C8RHVZ+G//DpgUlI6aT+qBMXqYKR1jTq+7pk+fhmtX3SgetQgFmTNwbGwZFjj+rLyrnDOxJ7sAebYxaAh6Y2aBMjuouNH5v5qmhDduWI+0tDSc9NzCkY9XYEIK1jjzZawuix37c9ahKxrGoQ9u8ShfVDR63iZ7niuGqpqapvSE8bkigGeB92gJdVfg0elDZFCHRhTDPmAgTnmr8LqjSe5PZENTwk0ej4h9iMWBqPAha+nsJl6YmYfFGZPwOujBWW+1eK0vfjQl7HZfxqbiDTg4ciNCkS5EBNLXvz5ErFRe75qD2bZxaOsKoLL1Keo7EnNL1JTwg4ePULBqLbae3weLyYz77fV47H+D42O2w2G24rT3tpjKu4avxI5hy/Hh+2dkpWagyJWP0lfH8TbYzC26poQJbW3tM3xpuiEDl1K5QUjlM947Yv9q5yzxWNZwAkVCUdubXYilGVMTQljTKi2z/NVwCfdaqsrhaOSPqkyFi9I9EP4OfzgojqYMkKznA1DPc2lcrON/ISwBPChUZSJyrrkarxRVuTbwTrxl7RRSu8iWJ+Ku9b+T8dPTl7QGHeN5GtM8pQk1AdxyoBxLMiYLDxe/U1lidFi4R1eMLce2rCX40RnC+ZZ7uNteJ10W3tY+iV+5I44GcwMgp2qzvFzzjptyZOXOPmy4nE4EM03IrFgme2lc4ZbbvWkwU5q2WSSj91Mt7WtrK8xzsmSXSixyZ5wNZkrTnlLqBKe4LL2Mk2m9ASA6FX4IC68xCdMGmkSYdh7oZVx6Ied1Hu98wsJrzJSm3UKpIvI645lPGAgLrzGLFjnoV9u0vBHV23xmSusNMC8egzBvBPU+31BY7wrx4jMU5o2g3ucbCutdIV58hsK8EdT7fENhvSvEi89QmDeCep9vKKx3hXjx/QSGbmVLoZSKQQAAAABJRU5ErkJggg==",
       "prefs": [
         {
-          "key": "sign",
-          "title": "Знак %",
+          "key": "showPercent",
+          "title": "Показывать число процентов внутри",
+          "kind": "switch",
+          "default": false
+        },
+        {
+          "key": "charging",
+          "title": "Цвет при зарядке",
           "kind": "switch",
           "default": true
         },
         {
-          "key": "charge",
-          "title": "Молния при зарядке",
+          "key": "lowColor",
+          "title": "Красный цвет при низком заряде",
           "kind": "switch",
           "default": true
-        },
-        {
-          "key": "bold",
-          "title": "Жирный шрифт",
-          "kind": "switch",
-          "default": true
-        },
-        {
-          "key": "size",
-          "title": "Размер текста, пт",
-          "kind": "slider",
-          "default": 13,
-          "min": 10,
-          "max": 17,
-          "step": 1
         },
         {
           "kind": "note",
-          "title": "Иконка батареи в строке состояния прячется, на её месте показываются проценты цветом статус-бара. Обновляется каждые 2 секунды."
+          "title": "Вместо стандартного значка/процентов батареи отображается компактный Duo-индикатор с уровнем заряда."
         }
       ],
-      "script": "let on=true,items=[],dev=null,batOn=false,styleKey='',hooked=false;const TAG=0x4C4F55;function pb(k,d){const v=pref(k);if(v===null||v===undefined)return d;return !(v===false||v===0||v==='0'||v==='false');}function pn(k,d,lo,hi){const r=pref(k);if(r===null||r===undefined||r==='')return d;const v=Number(r);if(!isFinite(v))return d;return Math.max(lo,Math.min(hi,v));}function batState(){try{if(!dev)dev=cls('UIDevice').currentDevice();if(!dev)return null;if(!batOn){dev.setBatteryMonitoringEnabled_(true);batOn=true;}const lvl=Number(dev.batteryLevel());if(!(lvl>=0))return null;return {pct:Math.max(0,Math.min(100,Math.round(lvl*100))),chg:Number(dev.batteryState())===2};}catch(e){return null;}}function findBar(b){try{let p=b.superview();for(let i=0;p&&i<12;i++,p=p.superview()){if(p.isKindOfClass_('STUIStatusBar'))return p;}}catch(e){}return null;}function barColor(bar,b){try{const c=bar.foregroundColor();if(c)return c;}catch(e){}try{const c=b.tintColor();if(c)return c;}catch(e){}try{return cls('UIColor').labelColor();}catch(e){}return null;}function style(lab){try{const sz=pn('size',13,10,17);if(pb('bold',true))lab.setFont_(cls('UIFont').boldSystemFontOfSize_(sz));else lab.setFont_(cls('UIFont').systemFontOfSize_(sz));}catch(e){}}function attach(b){for(let i=0;i<items.length;i++){try{if(items[i].bat.isEqual_(b))return items[i];}catch(e){}}const bar=findBar(b);if(!bar)return null;let lab=null;try{lab=bar.viewWithTag_(TAG);}catch(e){lab=null;}if(!lab){try{lab=cls('UILabel').alloc().init();if(!lab)return null;lab.setTag_(TAG);lab.setTextAlignment_(1);lab.setNumberOfLines_(1);lab.setAdjustsFontSizeToFitWidth_(true);lab.setMinimumScaleFactor_(0.5);lab.setUserInteractionEnabled_(false);style(lab);bar.addSubview_(lab);}catch(e){return null;}}const it={bat:b,bar:bar,sv:null,lab:lab,txt:'',col:null};items.push(it);return it;}function scan(){let list=null;try{list=views('_UIBatteryView');}catch(e){list=null;}if(!list)return;for(let i=0;i<list.length;i++){try{const b=list[i];if(!b.window())continue;attach(b);}catch(e){}}}function restore(it){try{it.lab.setHidden_(true);}catch(e){}try{it.bat.setAlpha_(1);}catch(e){}}function update(){if(!on&&!items.length)return;if(on&&!items.length)scan();const st=on?batState():null;for(let i=items.length-1;i>=0;i--){const it=items[i];let alive=true;try{alive=!!it.bat.window()&&!!it.lab.window();}catch(e){alive=false;}if(!alive){restore(it);items.splice(i,1);continue;}if(!on||!st){restore(it);continue;}const txt=String(st.pct)+(pb('sign',true)?'%':'')+((st.chg&&pb('charge',true))?' ⚡':'');const sk=pn('size',13,10,17)+'|'+(pb('bold',true)?1:0);if(sk!==styleKey){styleKey=sk;style(it.lab);}try{if(it.txt!==txt){it.txt=txt;it.lab.setText_(txt);}}catch(e){}try{const s=it.bat.superview();if(s)it.sv=s;const f=it.bat.frame();const r=s?it.bar.convertRect_fromView_(f,s):null;if(r&&r.length===4){const x=Number(r[0])-6,y=Number(r[1]),w=Number(r[2])+12,h=Number(r[3]);it.lab.setFrame_([x,y,w,h]);}}catch(e){}try{const c=barColor(it.bar,it.bat);if(c){it.col=c;it.lab.setTextColor_(c);}}catch(e){}try{it.lab.setHidden_(false);it.bat.setAlpha_(0);}catch(e){}}}try{hooked=hook('_UIBatteryView','didMoveToWindow',function(self,orig){try{orig();}catch(e){}if(!on)return;try{if(self.window()){attach(self);update();}}catch(e){}});}catch(e){hooked=false;}onSwitch(function(s){on=s;styleKey='';try{update();}catch(e){}});onPrefs(function(){styleKey='';if(on){try{update();}catch(e){}}});every(2,function(){try{update();}catch(e){}});update();"
+      "script": "let on=true,items=[],dev=null,monitor=false,hooked=false;\nconst TAG=0x44554242;\nfunction enabled(k,d){const v=pref(k);if(v===null||v===undefined)return d;return !(v===false||v===0||v==='0'||v==='false');}\nfunction state(){try{if(!dev)dev=cls('UIDevice').currentDevice();if(!dev)return null;if(!monitor){dev.setBatteryMonitoringEnabled_(true);monitor=true;}const v=Number(dev.batteryLevel());if(v<0)return null;return {pct:Math.max(0,Math.min(100,Math.round(v*100))),charging:Number(dev.batteryState())===2};}catch(e){return null;}}\nfunction barFor(v){try{let p=v.superview();for(let i=0;p&&i<12;i++,p=p.superview())if(p.isKindOfClass_('STUIStatusBar'))return p;}catch(e){}return null;}\nfunction color(r,g,b){return cls('UIColor').colorWithRed_green_blue_alpha_(r,g,b,1);}\nfunction make(it){try{let box=it.bar.viewWithTag_(TAG);if(box)return box;box=cls('UIView').alloc().init();if(!box)return null;box.setTag_(TAG);box.setUserInteractionEnabled_(false);box.setBackgroundColor_(cls('UIColor').clearColor());it.bar.addSubview_(box);const shell=cls('CAShapeLayer').layer();const fill=cls('CAShapeLayer').layer();const cap=cls('CAShapeLayer').layer();box.layer().addSublayer_(shell);box.layer().addSublayer_(fill);box.layer().addSublayer_(cap);it.box=box;it.shell=shell;it.fill=fill;it.cap=cap;return box;}catch(e){return null;}}\nfunction attach(b){for(let i=0;i<items.length;i++){try{if(items[i].bat.isEqual_(b))return items[i];}catch(e){}}const bar=barFor(b);if(!bar)return null;const it={bat:b,bar:bar,box:null,shell:null,fill:null,cap:null};items.push(it);make(it);return it;}\nfunction scan(){let a=null;try{a=views('_UIBatteryView');}catch(e){}if(!a)return;for(let i=0;i<a.length;i++){try{if(a[i].window())attach(a[i]);}catch(e){}}}\nfunction restore(it){try{if(it.box)it.box.setHidden_(true);it.bat.setAlpha_(1);}catch(e){}}\nfunction draw(it,s){try{if(!it.box)make(it);if(!it.box)return;const f=it.bat.frame();const sv=it.bat.superview();const r=sv?it.bar.convertRect_fromView_(f,sv):null;if(!r||r.length!==4)return;const x=Number(r[0])-1,y=Number(r[1]),w=Math.max(22,Number(r[2])+2),h=Math.max(10,Number(r[3]));it.box.setFrame_([x,y,w,h]);const inset=1.2,bodyW=w-4,bodyH=h-2;const shellPath=cls('UIBezierPath').bezierPathWithRoundedRect_cornerRadius_([0,0,bodyW,bodyH],3);it.shell.setFrame_([0,0,bodyW,bodyH]);it.shell.setPath_(shellPath.CGPath());it.shell.setFillColor_(cls('UIColor').clearColor().CGColor());it.shell.setStrokeColor_(color(1,1,1,1).CGColor());it.shell.setLineWidth_(1.25);\nconst level=s.pct/100,fw=Math.max(0,(bodyW-3)*level);const fp=cls('UIBezierPath').bezierPathWithRoundedRect_cornerRadius_([1.5,1.5,fw,Math.max(1,bodyH-3)],1.5);it.fill.setFrame_([0,0,bodyW,bodyH]);it.fill.setPath_(fp.CGPath());it.fill.setFillColor_(cls('UIColor').clearColor().CGColor());let c;if(s.charging&&enabled('charging',true))c=color(0.25,0.9,0.48);else if(s.pct<=20&&enabled('lowColor',true))c=color(1,0.25,0.25);else c=barColor(it.bar,it.bat);if(!c)c=color(1,1,1);it.fill.setStrokeColor_(c.CGColor());it.fill.setLineWidth_(0.1);it.fill.setFillColor_(c.CGColor());\nconst cp=cls('UIBezierPath').bezierPathWithRoundedRect_cornerRadius_([bodyW+1,(bodyH-5)/2,3,5],1.5);it.cap.setFrame_([0,0,w,h]);it.cap.setPath_(cp.CGPath());it.cap.setFillColor_(c.CGColor());it.cap.setStrokeColor_(c.CGColor());it.box.setHidden_(false);it.bat.setAlpha_(0);\n}catch(e){log('Duo Battery draw:',e);}}\nfunction barColor(bar,b){try{const c=bar.foregroundColor();if(c)return c;}catch(e){}try{return b.tintColor();}catch(e){}try{return cls('UIColor').labelColor();}catch(e){}return null;}\nfunction update(){if(on&&items.length===0)scan();const s=on?state():null;for(let i=items.length-1;i>=0;i--){const it=items[i];let alive=false;try{alive=!!it.bat.window()&&!!it.bar.window();}catch(e){}if(!alive){restore(it);items.splice(i,1);continue;}if(!on||!s){restore(it);continue;}draw(it,s);}}\ntry{hooked=hook('_UIBatteryView','didMoveToWindow',function(self,orig){try{orig();}catch(e){}if(on){try{if(self.window()){attach(self);update();}}catch(e){}}});}catch(e){}\nonSwitch(function(v){on=v;update();});onPrefs(function(){update();});every(2,function(){update();});update();"
     },
     {
       "id": "com.duohome.duobar",
