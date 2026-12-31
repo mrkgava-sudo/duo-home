@@ -312,6 +312,73 @@
         }
       ],
       "script": "const OLD=0x44554242;\nconst OLD2=0x44554252;\nfunction cleanup(){\n try{\n  const bars=views('STUIStatusBar');\n  for(let i=0;i<bars.length;i++){\n   const bar=bars[i];\n   for(const tag of [OLD,OLD2,OLD2+1,OLD2+2]){\n    try{const v=bar.viewWithTag_(tag);if(v){try{const l=v.layer();if(l)l.removeAllAnimations();}catch(e){}try{v.setHidden_(true);v.removeFromSuperview();}catch(e){}}}catch(e){}\n   }\n  }\n  const bats=views('_UIBatteryView');\n  for(let i=0;i<bats.length;i++){try{bats[i].setAlpha_(1);bats[i].setHidden_(false);}catch(e){}}\n }catch(e){}\n}\nonSwitch(function(){cleanup();});\nonPrefs(function(){cleanup();});\nevery(2,function(){cleanup();});\ncleanup();"
+    },
+    {
+      "id": "com.duohome.anitime",
+      "name": "AniTime Duo",
+      "version": "0.1.0",
+      "author": "Duo Home Community",
+      "section": "Lock Screen",
+      "iconData": "",
+      "description": "Анимированные персонажи вместо цифр часов на экране блокировки. Секунды, скорость, размер, смещение и 12/24-часовой формат. Лёгкая Community-версия с оригинальными emoji-персонажами.",
+      "prefs": [
+        {
+          "key": "animated",
+          "kind": "switch",
+          "title": "Анимация персонажей",
+          "default": true
+        },
+        {
+          "key": "speed",
+          "kind": "slider",
+          "title": "Скорость анимации, %",
+          "default": 100,
+          "min": 50,
+          "max": 200,
+          "step": 5
+        },
+        {
+          "key": "size",
+          "kind": "slider",
+          "title": "Размер, %",
+          "default": 100,
+          "min": 50,
+          "max": 150,
+          "step": 5
+        },
+        {
+          "key": "offset",
+          "kind": "slider",
+          "title": "Смещение вниз, пт",
+          "default": 0,
+          "min": -80,
+          "max": 80,
+          "step": 2
+        },
+        {
+          "key": "hour24",
+          "kind": "switch",
+          "title": "24-часовой формат",
+          "default": true
+        },
+        {
+          "key": "seconds",
+          "kind": "switch",
+          "title": "Показывать секунды",
+          "default": true
+        },
+        {
+          "key": "dot",
+          "kind": "switch",
+          "title": "Точка вместо разделителя",
+          "default": false
+        },
+        {
+          "kind": "note",
+          "title": "Работает на экране блокировки. Для секунд требуется активный фоновый процесс jinsb. Персонажи в этой версии — оригинальная emoji-графика."
+        }
+      ],
+      "script": "// AniTime Duo: original lightweight lock-screen character clock.\nlet active=true,current=null,lastText='',lastBeat=0;\nconst TAG=0x414E4455, FACES=['🐱','🐈‍⬛','😺','😸','😹','😻','😼','😽','🙀','😿'];\nfunction flag(k,d){const v=pref(k);return v===null||v===undefined?d:!(v===false||v===0||v==='0'||v==='false');}\nfunction num(k,d,lo,hi){const v=Number(pref(k));return Math.max(lo,Math.min(hi,isFinite(v)&&v!==0?v:d));}\nfunction findClock(){try{const a=views('CSProminentTimeView');for(let i=0;i<a.length;i++){try{if(a[i].window()&&!a[i].isHidden())return a[i];}catch(e){}}}catch(e){}try{const a=views('SBFLockScreenDateView');for(let i=0;i<a.length;i++){try{const b=a[i].subviews();for(let k=0;k<b.length;k++){if(String(b[k].className()).indexOf('CSProminentTimeView')>=0)return b[k];}}catch(e){}}}catch(e){}return null;}\nfunction glyph(ch){if(ch===':')return flag('dot',false)?'·':'⋮';const n=Number(ch);return isFinite(n)?FACES[n]:' ';}\nfunction restore(){try{if(current){current.row.setHidden_(true);current.clock.setHidden_(false);}const a=views('CSProminentTimeView');for(let i=0;i<a.length;i++)try{a[i].setHidden_(false);}catch(e){} }catch(e){}current=null;lastText='';}\nfunction attach(clock){try{const parent=clock.superview();if(!parent)return null;let row=parent.viewWithTag_(TAG);if(row){try{row.removeFromSuperview();}catch(e){}}row=cls('UIView').alloc().init();if(!row)return null;row.setTag_(TAG);row.setBackgroundColor_(cls('UIColor').clearColor());row.setUserInteractionEnabled_(false);parent.addSubview_(row);const cells=[];for(let i=0;i<8;i++){const l=cls('UILabel').alloc().init();if(!l)continue;l.setTextAlignment_(1);l.setBackgroundColor_(cls('UIColor').clearColor());l.setUserInteractionEnabled_(false);l.setAdjustsFontSizeToFitWidth_(true);l.setMinimumScaleFactor_(0.5);row.addSubview_(l);cells.push(l);}return {clock:clock,parent:parent,row:row,cells:cells,signature:''};}catch(e){return null;}}\nfunction update(){if(!active)return;try{let clock=current&&current.clock;if(!clock||!clock.window()||!current.parent.isEqual_(clock.superview())){restore();clock=findClock();if(!clock)return;current=attach(clock);if(!current)return;}\nconst now=new Date(),h=now.getHours(),hour=flag('hour24',true)?h:(h%12||12),parts=[hour,now.getMinutes()];if(flag('seconds',true))parts.push(now.getSeconds());let text=parts.map(n=>String(n).padStart(2,'0')).join(flag('dot',false)?'·':':');const f=clock.frame(),scale=num('size',100,50,150)/100,offset=num('offset',0,-80,80),ratio=text.length>=8?3.6:2.4,height=Math.min(Number(f[3]),Number(f[2])/ratio)*scale,width=height*ratio;current.row.setFrame_([Number(f[0])+(Number(f[2])-width)/2,Number(f[1])+(Number(f[3])-height)/2+offset,width,height]);const cellW=width/text.length;for(let i=0;i<current.cells.length;i++){const c=current.cells[i];if(i>=text.length){c.setHidden_(true);continue;}c.setHidden_(false);c.setFrame_([i*cellW,0,cellW,height]);c.setFont_(cls('UIFont').systemFontOfSize_weight_(height*0.68,0.6));if(lastText[i]!==text[i])c.setText_(glyph(text[i]));if(flag('animated',true)){const beat=Math.floor(Date.now()/Math.max(120,50000/num('speed',100,50,200)));const sc=beat%2?1.025:0.975;c.setTransform_([sc,0,0,sc,0,0]);}else c.setTransform_([1,0,0,1,0,0]);}\nlastText=text;current.row.setHidden_(false);if(!clock.isHidden())clock.setHidden_(true);\n}catch(e){log('AniTime Duo:',e);restore();}}\nonSwitch(v=>{active=v;if(!v)restore();else update();});\nonPrefs(()=>{lastText='';update();});\nevery(0.25,update);update();"
     }
   ]
 }
