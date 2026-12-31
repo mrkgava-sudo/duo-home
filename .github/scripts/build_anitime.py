@@ -69,12 +69,20 @@ def main():
         with open(repo_path, encoding='utf-8') as f:
             repo = json.load(f)
         pkgs = repo['packages']
-        for i, p in enumerate(pkgs):
-            if p.get('id') == pkg['id']:
-                pkgs[i] = pkg
-                break
-        else:
-            pkgs.append(pkg)
+        out = []
+        found = False
+        for p in pkgs:
+            pid = p.get('id')
+            if pid == pkg['id']:
+                out.append(pkg)
+                found = True
+            elif pid == 'com.lober.anitime':
+                continue  # старый дубль AniTime
+            else:
+                out.append(p)
+        if not found:
+            out.append(pkg)
+        repo['packages'] = out
         with open(repo_path, 'w', encoding='utf-8') as f:
             json.dump(repo, f, ensure_ascii=False, indent=2)
             f.write('\n')
