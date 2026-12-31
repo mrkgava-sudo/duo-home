@@ -1,0 +1,66 @@
+{
+  "id": "com.lober.anitime",
+  "name": "AniTime",
+  "version": "1.0",
+  "author": "Lober",
+  "section": "Duo Home",
+  "description": "Копия твика AniTime: вместо цифр часов на экране блокировки — анимированные аниме-персонажи.",
+  "prefs": [
+    {
+      "key": "style",
+      "title": "Стиль",
+      "kind": "choice",
+      "default": "Аниме (анимация)",
+      "options": [
+        "Аниме (анимация)",
+        "Аниме (картинки)"
+      ]
+    },
+    {
+      "key": "size",
+      "title": "Размер часов",
+      "kind": "choice",
+      "default": "Обычный",
+      "options": [
+        "Обычный",
+        "Компактный",
+        "Маленький"
+      ]
+    },
+    {
+      "key": "spacing",
+      "title": "Интервал между цифрами, %",
+      "kind": "slider",
+      "default": 100,
+      "min": 60,
+      "max": 150,
+      "step": 5
+    },
+    {
+      "key": "format",
+      "title": "Формат времени",
+      "kind": "choice",
+      "default": "24 часа",
+      "options": [
+        "24 часа",
+        "12 часов"
+      ]
+    },
+    {
+      "key": "seconds",
+      "title": "Показывать секунды",
+      "kind": "switch",
+      "default": false
+    },
+    {
+      "key": "hideDate",
+      "title": "Скрыть дату под часами",
+      "kind": "switch",
+      "default": false
+    },
+    {
+      "kind": "note",
+      "title": "Часы на экране блокировки заменяются на аниме-цифры (графика твика AniTime). В стиле «картинки» — статичные кадры."
+    }
+  ]
+}
