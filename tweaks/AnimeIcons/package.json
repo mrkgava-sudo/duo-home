@@ -1,10 +1,10 @@
 {
   "id": "com.duohome.animeicons",
   "name": "AnimeIcons — Аниме-иконки",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "author": "Duo Home",
   "section": "Duo Home",
-  "description": "Одна качественная аниме-героиня на иконках приложений; портрет встроен в твик.",
+  "description": "Полноразмерная аниме-иллюстрация на иконках приложений; исправлено отображение изображения.",
   "prefs": [
     {
       "key": "enabled",
