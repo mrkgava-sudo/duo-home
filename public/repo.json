@@ -267,51 +267,33 @@
     {
       "id": "com.lober.batpercent",
       "name": "Duo Battery — Индикатор батареи",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "author": "Duo Home",
       "section": "Duo Home",
-      "description": "Заменяет стандартное отображение батареи и процентов компактным цветным Duo-индикатором в статус-баре.",
+      "description": "Отключает прежний экспериментальный индикатор батареи и удаляет его остатки из статус-бара.",
       "iconData": "iVBORw0KGgoAAAANSUhEUgAAADwAAAA8CAYAAAA6/NlyAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAPKADAAQAAAABAAAAPAAAAACL3+lcAAAEOUlEQVRoBe1YWWgTURQ9jUlbg0lqE6xaqrhVxQW1WjdcEZVWrVsFtQWpxQ8X/BFEUBD/BYUqbl8uBBf8qSjVCtofVyoWi1rFrTRp1dLGhEbTJnHu1BnHTuSZvnQc0rkhmTdv3nv3nHtu7sy8lMHOoVH0IzP1I64iVYNwsituKGwonGQRMFI6yQRV0TEUVoUkyToMhZNMUBUdQ2FVSJKsw1A4yQRV0el3CptVIYjRkZI6ALbiiRiYPxzmbBtMttQYoxLfFfGH0NXkR/CxB/6rLxENhbmdpLC2eIhsVsUKWEY6uJ3xLND50YeW3VXcpJkpTcr+b7IUKMJAWHiNmdKUxpJFfD8QqGxAR00jKOJ9aUTQujAHg1bnwuRIE10Rlm+XXnC5ZRKm/6xkRNZ3gc+htBbrSAH1XegOqr1kijhciYU1/2/XmSmtLFCkrNam9KnE0lscTIWVCycqja0LR8BeMplZG8jft4uJzai4CCvJ97Y9f95clB7di3S7FdVtdbjvq1ctVT50GZwWGyqtT/C8RHVZ+G//DpgUlI6aT+qBMXqYKR1jTq+7pk+fhmtX3SgetQgFmTNwbGwZFjj+rLyrnDOxJ7sAebYxaAh6Y2aBMjuouNH5v5qmhDduWI+0tDSc9NzCkY9XYEIK1jjzZawuix37c9ahKxrGoQ9u8ShfVDR63iZ7niuGqpqapvSE8bkigGeB92gJdVfg0elDZFCHRhTDPmAgTnmr8LqjSe5PZENTwk0ej4h9iMWBqPAha+nsJl6YmYfFGZPwOujBWW+1eK0vfjQl7HZfxqbiDTg4ciNCkS5EBNLXvz5ErFRe75qD2bZxaOsKoLL1Keo7EnNL1JTwg4ePULBqLbae3weLyYz77fV47H+D42O2w2G24rT3tpjKu4avxI5hy/Hh+2dkpWagyJWP0lfH8TbYzC26poQJbW3tM3xpuiEDl1K5QUjlM947Yv9q5yzxWNZwAkVCUdubXYilGVMTQljTKi2z/NVwCfdaqsrhaOSPqkyFi9I9EP4OfzgojqYMkKznA1DPc2lcrON/ISwBPChUZSJyrrkarxRVuTbwTrxl7RRSu8iWJ+Ku9b+T8dPTl7QGHeN5GtM8pQk1AdxyoBxLMiYLDxe/U1lidFi4R1eMLce2rCX40RnC+ZZ7uNteJ10W3tY+iV+5I44GcwMgp2qzvFzzjptyZOXOPmy4nE4EM03IrFgme2lc4ZbbvWkwU5q2WSSj91Mt7WtrK8xzsmSXSixyZ5wNZkrTnlLqBKe4LL2Mk2m9ASA6FX4IC68xCdMGmkSYdh7oZVx6Ied1Hu98wsJrzJSm3UKpIvI645lPGAgLrzGLFjnoV9u0vBHV23xmSusNMC8egzBvBPU+31BY7wrx4jMU5o2g3ucbCutdIV58hsK8EdT7fENhvSvEi89QmDeCep9vKKx3hXjx/QSGbmVLoZSKQQAAAABJRU5ErkJggg==",
       "prefs": [
         {
-          "key": "showPercent",
-          "title": "Показывать число процентов внутри",
-          "kind": "switch",
-          "default": false
-        },
-        {
-          "key": "charging",
-          "title": "Цвет при зарядке",
-          "kind": "switch",
-          "default": true
-        },
-        {
-          "key": "lowColor",
-          "title": "Красный цвет при низком заряде",
-          "kind": "switch",
-          "default": true
-        },
-        {
           "kind": "note",
-          "title": "Вместо стандартного значка/процентов батареи отображается компактный Duo-индикатор с уровнем заряда."
+          "title": "Старый индикатор отключён. Обнови пакет до 1.2.0, чтобы убрать мерцание и вернуть системную батарею."
         }
       ],
-      "script": "let on=true,items=[],dev=null,monitor=false,hooked=false;\nconst TAG=0x44554242;\nfunction enabled(k,d){const v=pref(k);if(v===null||v===undefined)return d;return !(v===false||v===0||v==='0'||v==='false');}\nfunction state(){try{if(!dev)dev=cls('UIDevice').currentDevice();if(!dev)return null;if(!monitor){dev.setBatteryMonitoringEnabled_(true);monitor=true;}const v=Number(dev.batteryLevel());if(v<0)return null;return {pct:Math.max(0,Math.min(100,Math.round(v*100))),charging:Number(dev.batteryState())===2};}catch(e){return null;}}\nfunction barFor(v){try{let p=v.superview();for(let i=0;p&&i<12;i++,p=p.superview())if(p.isKindOfClass_('STUIStatusBar'))return p;}catch(e){}return null;}\nfunction color(r,g,b){return cls('UIColor').colorWithRed_green_blue_alpha_(r,g,b,1);}\nfunction make(it){try{let box=it.bar.viewWithTag_(TAG);if(box)return box;box=cls('UIView').alloc().init();if(!box)return null;box.setTag_(TAG);box.setUserInteractionEnabled_(false);box.setBackgroundColor_(cls('UIColor').clearColor());it.bar.addSubview_(box);const shell=cls('CAShapeLayer').layer();const fill=cls('CAShapeLayer').layer();const cap=cls('CAShapeLayer').layer();box.layer().addSublayer_(shell);box.layer().addSublayer_(fill);box.layer().addSublayer_(cap);it.box=box;it.shell=shell;it.fill=fill;it.cap=cap;return box;}catch(e){return null;}}\nfunction attach(b){for(let i=0;i<items.length;i++){try{if(items[i].bat.isEqual_(b))return items[i];}catch(e){}}const bar=barFor(b);if(!bar)return null;const it={bat:b,bar:bar,box:null,shell:null,fill:null,cap:null};items.push(it);make(it);return it;}\nfunction scan(){let a=null;try{a=views('_UIBatteryView');}catch(e){}if(!a)return;for(let i=0;i<a.length;i++){try{if(a[i].window())attach(a[i]);}catch(e){}}}\nfunction restore(it){try{if(it.box)it.box.setHidden_(true);it.bat.setAlpha_(1);}catch(e){}}\nfunction draw(it,s){try{if(!it.box)make(it);if(!it.box)return;const f=it.bat.frame();const sv=it.bat.superview();const r=sv?it.bar.convertRect_fromView_(f,sv):null;if(!r||r.length!==4)return;const x=Number(r[0])-1,y=Number(r[1]),w=Math.max(22,Number(r[2])+2),h=Math.max(10,Number(r[3]));it.box.setFrame_([x,y,w,h]);const inset=1.2,bodyW=w-4,bodyH=h-2;const shellPath=cls('UIBezierPath').bezierPathWithRoundedRect_cornerRadius_([0,0,bodyW,bodyH],3);it.shell.setFrame_([0,0,bodyW,bodyH]);it.shell.setPath_(shellPath.CGPath());it.shell.setFillColor_(cls('UIColor').clearColor().CGColor());it.shell.setStrokeColor_(color(1,1,1,1).CGColor());it.shell.setLineWidth_(1.25);\nconst level=s.pct/100,fw=Math.max(0,(bodyW-3)*level);const fp=cls('UIBezierPath').bezierPathWithRoundedRect_cornerRadius_([1.5,1.5,fw,Math.max(1,bodyH-3)],1.5);it.fill.setFrame_([0,0,bodyW,bodyH]);it.fill.setPath_(fp.CGPath());it.fill.setFillColor_(cls('UIColor').clearColor().CGColor());let c;if(s.charging&&enabled('charging',true))c=color(0.25,0.9,0.48);else if(s.pct<=20&&enabled('lowColor',true))c=color(1,0.25,0.25);else c=barColor(it.bar,it.bat);if(!c)c=color(1,1,1);it.fill.setStrokeColor_(c.CGColor());it.fill.setLineWidth_(0.1);it.fill.setFillColor_(c.CGColor());\nconst cp=cls('UIBezierPath').bezierPathWithRoundedRect_cornerRadius_([bodyW+1,(bodyH-5)/2,3,5],1.5);it.cap.setFrame_([0,0,w,h]);it.cap.setPath_(cp.CGPath());it.cap.setFillColor_(c.CGColor());it.cap.setStrokeColor_(c.CGColor());it.box.setHidden_(false);it.bat.setAlpha_(0);\n}catch(e){log('Duo Battery draw:',e);}}\nfunction barColor(bar,b){try{const c=bar.foregroundColor();if(c)return c;}catch(e){}try{return b.tintColor();}catch(e){}try{return cls('UIColor').labelColor();}catch(e){}return null;}\nfunction update(){if(on&&items.length===0)scan();const s=on?state():null;for(let i=items.length-1;i>=0;i--){const it=items[i];let alive=false;try{alive=!!it.bat.window()&&!!it.bar.window();}catch(e){}if(!alive){restore(it);items.splice(i,1);continue;}if(!on||!s){restore(it);continue;}draw(it,s);}}\ntry{hooked=hook('_UIBatteryView','didMoveToWindow',function(self,orig){try{orig();}catch(e){}if(on){try{if(self.window()){attach(self);update();}}catch(e){}}});}catch(e){}\nonSwitch(function(v){on=v;update();});onPrefs(function(){update();});every(2,function(){update();});update();"
+      "script": "const OLD=0x44554242;\nfunction cleanup(){\n try{\n  const bars=views('STUIStatusBar');\n  for(let i=0;i<bars.length;i++){\n   const bar=bars[i];\n   try{const v=bar.viewWithTag_(OLD);if(v){try{const l=v.layer();if(l)l.removeAllAnimations();}catch(e){}try{v.setHidden_(true);v.removeFromSuperview();}catch(e){}}}catch(e){}\n  }\n  const bats=views('_UIBatteryView');\n  for(let i=0;i<bats.length;i++){try{bats[i].setAlpha_(1);bats[i].setHidden_(false);}catch(e){}}\n }catch(e){}\n}\nonSwitch(function(){cleanup();});\nonPrefs(function(){cleanup();});\nevery(2,function(){cleanup();});\ncleanup();"
     },
     {
       "id": "com.duohome.duobar",
       "name": "DuoBar — Индикатор батареи",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "author": "Duo Home",
       "section": "Duo Home",
-      "description": "Убирает старую вращающуюся анимацию с Dynamic Island. Индикатор заряда теперь находится справа в панели приветствия.",
+      "description": "Очищает остатки старого DuoBar из Dynamic Island и статус-бара. Не рисует анимацию.",
       "prefs": [
         {
           "kind": "note",
-          "title": "Вращение вокруг Dynamic Island отключено. Обнови пакет, чтобы убрать старые дуги."
+          "title": "Нет вращения и графики на Dynamic Island. Этот пакет только удаляет остатки старой версии."
         }
       ],
-      "script": "const TAG=0x44554252;\nfunction clean(){try{const list=views('STUIStatusBar');for(let i=0;i<list.length;i++){const host=list[i];for(let n=1;n<=2;n++){try{const v=host.viewWithTag_(TAG+n);if(v){const l=v.layer();if(l){try{l.removeAnimationForKey_('duobar-spin');}catch(e){}try{l.removeAllAnimations();}catch(e){}}v.setHidden_(true);try{v.removeFromSuperview();}catch(e){}}}catch(e){}}}}catch(e){}}\nonSwitch(function(){clean();});\nonPrefs(function(){clean();});\nevery(2,function(){clean();});\nclean();"
+      "script": "const OLD=0x44554242;\nconst OLD2=0x44554252;\nfunction cleanup(){\n try{\n  const bars=views('STUIStatusBar');\n  for(let i=0;i<bars.length;i++){\n   const bar=bars[i];\n   for(const tag of [OLD,OLD2,OLD2+1,OLD2+2]){\n    try{const v=bar.viewWithTag_(tag);if(v){try{const l=v.layer();if(l)l.removeAllAnimations();}catch(e){}try{v.setHidden_(true);v.removeFromSuperview();}catch(e){}}}catch(e){}\n   }\n  }\n  const bats=views('_UIBatteryView');\n  for(let i=0;i<bats.length;i++){try{bats[i].setAlpha_(1);bats[i].setHidden_(false);}catch(e){}}\n }catch(e){}\n}\nonSwitch(function(){cleanup();});\nonPrefs(function(){cleanup();});\nevery(2,function(){cleanup();});\ncleanup();"
     }
   ]
 }
