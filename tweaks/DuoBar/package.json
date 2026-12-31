@@ -1,0 +1,86 @@
+{
+  "id": "com.duohome.duobar",
+  "name": "DuoBar — Dynamic Island",
+  "version": "1.0.0",
+  "author": "Duo Home",
+  "section": "Duo Home",
+  "description": "Двухцветная световая рамка вокруг Dynamic Island с настройкой цвета, толщины и свечения.",
+  "prefs": [
+    {
+      "key": "enabled",
+      "title": "Включить DuoBar",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "colorA",
+      "title": "Основной цвет",
+      "kind": "choice",
+      "default": "blue",
+      "options": [
+        "blue",
+        "cyan",
+        "purple",
+        "pink",
+        "green",
+        "orange",
+        "white"
+      ]
+    },
+    {
+      "key": "colorB",
+      "title": "Второй цвет",
+      "kind": "choice",
+      "default": "pink",
+      "options": [
+        "blue",
+        "cyan",
+        "purple",
+        "pink",
+        "green",
+        "orange",
+        "white"
+      ]
+    },
+    {
+      "key": "width",
+      "title": "Толщина, pt",
+      "kind": "slider",
+      "default": 2,
+      "min": 1,
+      "max": 5,
+      "step": 1
+    },
+    {
+      "key": "glow",
+      "title": "Свечение",
+      "kind": "slider",
+      "default": 12,
+      "min": 0,
+      "max": 24,
+      "step": 1
+    },
+    {
+      "key": "gap",
+      "title": "Отступ от островка, pt",
+      "kind": "slider",
+      "default": 3,
+      "min": 0,
+      "max": 10,
+      "step": 1
+    },
+    {
+      "key": "alpha",
+      "title": "Яркость, %",
+      "kind": "slider",
+      "default": 90,
+      "min": 20,
+      "max": 100,
+      "step": 5
+    },
+    {
+      "kind": "note",
+      "title": "Рамка автоматически подстраивается под размеры Dynamic Island. Переключатель позволяет скрыть эффект без удаления твика."
+    }
+  ]
+}
