@@ -266,19 +266,37 @@
     },
     {
       "id": "com.lober.batpercent",
-      "name": "Duo Battery — Индикатор батареи",
-      "version": "1.2.0",
+      "name": "Duo Battery — Status UI",
+      "version": "2.0.0",
       "author": "Duo Home",
       "section": "Duo Home",
-      "description": "Отключает прежний экспериментальный индикатор батареи и удаляет его остатки из статус-бара.",
+      "description": "Заменяет системный значок батареи в статус-баре на компактный Duo-индикатор: круговой уровень заряда, процент и Wi‑Fi. Не рисует ничего на Dynamic Island.",
       "iconData": "iVBORw0KGgoAAAANSUhEUgAAADwAAAA8CAYAAAA6/NlyAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAPKADAAQAAAABAAAAPAAAAACL3+lcAAAEOUlEQVRoBe1YWWgTURQ9jUlbg0lqE6xaqrhVxQW1WjdcEZVWrVsFtQWpxQ8X/BFEUBD/BYUqbl8uBBf8qSjVCtofVyoWi1rFrTRp1dLGhEbTJnHu1BnHTuSZvnQc0rkhmTdv3nv3nHtu7sy8lMHOoVH0IzP1I64iVYNwsituKGwonGQRMFI6yQRV0TEUVoUkyToMhZNMUBUdQ2FVSJKsw1A4yQRV0el3CptVIYjRkZI6ALbiiRiYPxzmbBtMttQYoxLfFfGH0NXkR/CxB/6rLxENhbmdpLC2eIhsVsUKWEY6uJ3xLND50YeW3VXcpJkpTcr+b7IUKMJAWHiNmdKUxpJFfD8QqGxAR00jKOJ9aUTQujAHg1bnwuRIE10Rlm+XXnC5ZRKm/6xkRNZ3gc+htBbrSAH1XegOqr1kijhciYU1/2/XmSmtLFCkrNam9KnE0lscTIWVCycqja0LR8BeMplZG8jft4uJzai4CCvJ97Y9f95clB7di3S7FdVtdbjvq1ctVT50GZwWGyqtT/C8RHVZ+G//DpgUlI6aT+qBMXqYKR1jTq+7pk+fhmtX3SgetQgFmTNwbGwZFjj+rLyrnDOxJ7sAebYxaAh6Y2aBMjuouNH5v5qmhDduWI+0tDSc9NzCkY9XYEIK1jjzZawuix37c9ahKxrGoQ9u8ShfVDR63iZ7niuGqpqapvSE8bkigGeB92gJdVfg0elDZFCHRhTDPmAgTnmr8LqjSe5PZENTwk0ej4h9iMWBqPAha+nsJl6YmYfFGZPwOujBWW+1eK0vfjQl7HZfxqbiDTg4ciNCkS5EBNLXvz5ErFRe75qD2bZxaOsKoLL1Keo7EnNL1JTwg4ePULBqLbae3weLyYz77fV47H+D42O2w2G24rT3tpjKu4avxI5hy/Hh+2dkpWagyJWP0lfH8TbYzC26poQJbW3tM3xpuiEDl1K5QUjlM947Yv9q5yzxWNZwAkVCUdubXYilGVMTQljTKi2z/NVwCfdaqsrhaOSPqkyFi9I9EP4OfzgojqYMkKznA1DPc2lcrON/ISwBPChUZSJyrrkarxRVuTbwTrxl7RRSu8iWJ+Ku9b+T8dPTl7QGHeN5GtM8pQk1AdxyoBxLMiYLDxe/U1lidFi4R1eMLce2rCX40RnC+ZZ7uNteJ10W3tY+iV+5I44GcwMgp2qzvFzzjptyZOXOPmy4nE4EM03IrFgme2lc4ZbbvWkwU5q2WSSj91Mt7WtrK8xzsmSXSixyZ5wNZkrTnlLqBKe4LL2Mk2m9ASA6FX4IC68xCdMGmkSYdh7oZVx6Ied1Hu98wsJrzJSm3UKpIvI645lPGAgLrzGLFjnoV9u0vBHV23xmSusNMC8egzBvBPU+31BY7wrx4jMU5o2g3ucbCutdIV58hsK8EdT7fENhvSvEi89QmDeCep9vKKx3hXjx/QSGbmVLoZSKQQAAAABJRU5ErkJggg==",
       "prefs": [
         {
+          "key": "showPercent",
+          "title": "Показывать проценты",
+          "kind": "switch",
+          "default": true
+        },
+        {
+          "key": "charging",
+          "title": "Зелёный цвет при зарядке",
+          "kind": "switch",
+          "default": true
+        },
+        {
+          "key": "lowColor",
+          "title": "Красный цвет при низком заряде",
+          "kind": "switch",
+          "default": true
+        },
+        {
           "kind": "note",
-          "title": "Старый индикатор отключён. Обнови пакет до 1.2.0, чтобы убрать мерцание и вернуть системную батарею."
+          "title": "Кольцевой индикатор располагается на месте системной батареи справа в статус-баре. Dynamic Island не перекрывается."
         }
       ],
-      "script": "const OLD=0x44554242;\nfunction cleanup(){\n try{\n  const bars=views('STUIStatusBar');\n  for(let i=0;i<bars.length;i++){\n   const bar=bars[i];\n   try{const v=bar.viewWithTag_(OLD);if(v){try{const l=v.layer();if(l)l.removeAllAnimations();}catch(e){}try{v.setHidden_(true);v.removeFromSuperview();}catch(e){}}}catch(e){}\n  }\n  const bats=views('_UIBatteryView');\n  for(let i=0;i<bats.length;i++){try{bats[i].setAlpha_(1);bats[i].setHidden_(false);}catch(e){}}\n }catch(e){}\n}\nonSwitch(function(){cleanup();});\nonPrefs(function(){cleanup();});\nevery(2,function(){cleanup();});\ncleanup();"
+      "script": "let on=true,dev=null,mon=false,items=[];\nconst TAG=0x44554242;\nfunction prefOn(k,d){const v=pref(k);return v===null||v===undefined?d:!(v===false||v===0||v==='0'||v==='false');}\nfunction battery(){try{if(!dev)dev=cls('UIDevice').currentDevice();if(!mon){dev.setBatteryMonitoringEnabled_(true);mon=true;}const n=Number(dev.batteryLevel());if(n<0)return null;return {pct:Math.max(0,Math.min(100,Math.round(n*100))),charging:Number(dev.batteryState())===2};}catch(e){return null;}}\nfunction make(parent){try{let v=parent.viewWithTag_(TAG);if(v)return v;v=cls('UIView').alloc().init();if(!v)return null;v.setTag_(TAG);v.setUserInteractionEnabled_(false);v.setBackgroundColor_(cls('UIColor').clearColor());parent.addSubview_(v);\nconst track=cls('CAShapeLayer').layer();track.setName_('duo-track');v.layer().addSublayer_(track);\nconst arc=cls('CAShapeLayer').layer();arc.setName_('duo-arc');v.layer().addSublayer_(arc);\nconst txt=cls('UILabel').alloc().init();txt.setTag_(TAG+1);txt.setFont_(cls('UIFont').boldSystemFontOfSize_(8));txt.setTextAlignment_(1);txt.setTextColor_(cls('UIColor').whiteColor());txt.setBackgroundColor_(cls('UIColor').clearColor());txt.setUserInteractionEnabled_(false);v.addSubview_(txt);\nconst wifi=cls('UIImageView').alloc().init();wifi.setTag_(TAG+2);wifi.setContentMode_(1);wifi.setUserInteractionEnabled_(false);try{wifi.setImage_(cls('UIImage').systemImageNamed_('wifi'));wifi.setTintColor_(cls('UIColor').whiteColor());}catch(e){}v.addSubview_(wifi);\nreturn v;}catch(e){return null;}}\nfunction render(b){\ntry{\n const parent=b.superview();if(!parent)return;\n let it=items.find(x=>{try{return x.b.isEqual_(b);}catch(e){return false;}});\n if(!it){it={b:b,parent:parent};items.push(it);}\n const v=make(parent);if(!v)return;it.v=v;\n const f=b.frame();const w=34,h=30;\n const x=Math.max(0,Number(f[0])+Number(f[2])-w+3),y=Number(f[1])-4;\n v.setFrame_([x,y,w,h]);\n const s=battery();if(!on||!s){v.setHidden_(true);b.setAlpha_(1);return;}\n const pct=s.pct,rad=10,cx=15,cy=16;\n const path=cls('UIBezierPath').bezierPathWithArcCenter_radius_startAngle_endAngle_clockwise_([cx,cy],rad,-1.57079632679,4.71238898038,true);\n const full=cls('UIBezierPath').bezierPathWithArcCenter_radius_startAngle_endAngle_clockwise_([cx,cy],rad,-1.57079632679,4.71238898038,true);\n const track=v.layer().sublayers().objectAtIndex_(0),arc=v.layer().sublayers().objectAtIndex_(1);\n track.setFrame_([0,0,w,h]);track.setPath_(full.CGPath());track.setFillColor_(cls('UIColor').clearColor().CGColor());track.setStrokeColor_(cls('UIColor').colorWithWhite_alpha_(1,0.28).CGColor());track.setLineWidth_(2.5);\n const end=-1.57079632679+6.28318530718*pct/100;\n const prog=cls('UIBezierPath').bezierPathWithArcCenter_radius_startAngle_endAngle_clockwise_([cx,cy],rad,-1.57079632679,end,true);\n arc.setFrame_([0,0,w,h]);arc.setPath_(prog.CGPath());arc.setFillColor_(cls('UIColor').clearColor().CGColor());let c;if(s.charging&&prefOn('charging',true))c=cls('UIColor').colorWithRed_green_blue_alpha_(0.2,0.95,0.5,1);else if(pct<=20&&prefOn('lowColor',true))c=cls('UIColor').colorWithRed_green_blue_alpha_(1,0.22,0.24,1);else c=cls('UIColor').colorWithRed_green_blue_alpha_(0.25,0.85,1,1);arc.setStrokeColor_(c.CGColor());arc.setLineWidth_(2.5);arc.setLineCap_('round');\n const label=v.viewWithTag_(TAG+1);if(label){label.setFrame_([18,1,16,11]);label.setText_(prefOn('showPercent',true)?String(pct):'');}\n const wi=v.viewWithTag_(TAG+2);if(wi)wi.setFrame_([8,9,14,14]);\n v.setHidden_(false);b.setAlpha_(0);\n}catch(e){log('Duo Battery:',e);}}\nfunction scan(){try{const a=views('_UIBatteryView');for(let i=0;i<a.length;i++){try{if(a[i].window())render(a[i]);}catch(e){}}}catch(e){}}\nfunction cleanup(){for(let i=0;i<items.length;i++){try{const it=items[i];if(it.v)it.v.setHidden_(true);it.b.setAlpha_(1);}catch(e){}}}\nonSwitch(function(v){on=v;if(!on)cleanup();else scan();});\nonPrefs(function(){scan();});\nevery(2,function(){if(on)scan();});\nscan();"
     },
     {
       "id": "com.duohome.duobar",
