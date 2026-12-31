@@ -1,0 +1,29 @@
+{
+  "id": "com.duohome.roundicons",
+  "name": "RoundIcons — Круглые иконки",
+  "version": "1.0.0",
+  "author": "Duo Home",
+  "section": "Duo Home",
+  "description": "Делает иконки приложений круглыми на домашнем экране. Можно отключить эффект или настроить степень скругления.",
+  "prefs": [
+    {
+      "key": "enabled",
+      "title": "Круглые иконки",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "roundness",
+      "title": "Степень округления, %",
+      "kind": "slider",
+      "default": 100,
+      "min": 70,
+      "max": 100,
+      "step": 5
+    },
+    {
+      "kind": "note",
+      "title": "После установки перезапусти SpringBoard. Вид иконок в библиотеке приложений и системных меню может отличаться."
+    }
+  ]
+}
