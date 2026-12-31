@@ -1,13 +1,13 @@
-// AnimeIcons — replaces SpringBoard app artwork with one shared anime avatar.
-const ICON_B64='__ICON_B64__';
+// AnimeIcons 1.0.1 — one sharp shared anime portrait for every app icon.
+const ICON_URL='https://cdn.prod.website-files.com/673a8f92830b9cdde54a2bc7/689af3abb391444ed2a1e607_j3xqqpi0ara0xqluo9gv.webp';
 let enabled=true, shared=null, busy=false, lastScan=0, items=[];
 function image(){
  if(shared)return shared;
  try{
-  const data=cls('NSData').dataWithBase64EncodedString_options_(ICON_B64,0);
-  if(!data)return null;
-  shared=cls('UIImage').imageWithData_(data);
- }catch(e){log('AnimeIcons image:',e);}
+  const url=cls('NSURL').URLWithString_(ICON_URL);
+  const data=cls('NSData').dataWithContentsOfURL_(url);
+  if(data)shared=cls('UIImage').imageWithData_(data);
+ }catch(e){log('AnimeIcons image load:',e);}
  return shared;
 }
 function replace(v){
@@ -16,7 +16,9 @@ function replace(v){
  try{
   busy=true;
   v.setImage_(im);
-  const l=v.layer();if(l){l.setCornerRadius_(Number(v.bounds()[2])*0.22);l.setMasksToBounds_(true);}
+  const l=v.layer();
+  if(l){l.setCornerRadius_(Number(v.bounds()[2])*0.22);l.setMasksToBounds_(true);}
+  v.setClipsToBounds_(true);
  }catch(e){log('AnimeIcons replace:',e);}
  finally{busy=false;}
 }
